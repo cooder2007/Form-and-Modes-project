@@ -1,0 +1,115 @@
+<!--
+index.html
+The public form. Submits data to submit.php using POST.
+This file includes comments explaining major parts.
+Place dark.png and light.png in the same folder (or adjust paths).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Professional Form — Submit</title>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <!-- Header with title and theme toggle -->
+  <header>
+    <h2>Modern Professional Form</h2>
+
+    <!-- Theme toggle (clickable) -->
+    <div class="theme-toggle" id="themeToggle" aria-hidden="true">
+      <div class="toggle-circle">
+        <!-- Icon inside circle changes with JS -->
+        <img id="toggleIcon" src="dark.png" alt="mode icon" />
+      </div>
+      <span id="modeText">Dark</span>
+    </div>
+  </header>
+
+  <!-- Main form container -->
+  <main class="form-container">
+    <!-- Example/usage note:
+         This form can be used as a user profile capture or simple registration where:
+         - Username: chosen username
+         - Email: username + selected provider
+         - Vanity URL: optional public profile path
+         - Amount: demo numeric or payment field (free-text here)
+         - Server credentials: sample fields (non-sensitive demo)
+         - Description: user bio or notes
+    -->
+
+    <!-- Form sends POST to submit.php -->
+    <form action="submit.php" method="POST" id="mainForm">
+      <!-- Username -->
+      <label for="username">Username</label>
+      <div class="input-group">
+        <span class="input-group-text">@</span>
+        <input id="username" name="username" type="text" class="form-control" placeholder="Enter username" required />
+      </div>
+
+      <!-- Email with dropdown for domain choices -->
+      <label for="email_name">Email Address</label>
+      <div class="input-group">
+        <!-- left input holds the local part (before @) -->
+        <input id="email_name" name="email_name" type="text" class="form-control" placeholder="myname" required />
+
+        <!-- dropdown for domain selection, value contains domain string -->
+        <select id="email_domain" name="email_domain" class="input-group-text email-dropdown" aria-label="email domain">
+          <option value="@gmail.com">@gmail.com</option>
+          <option value="@yahoo.com">@yahoo.com</option>
+          <option value="@outlook.com">@outlook.com</option>
+          <option value="@icloud.com">@icloud.com</option>
+          <option value="@proton.com">@proton.com</option>
+          <option value="@zoho.com">@zoho.com</option>
+          <option value="@aolmail.com">@aolmail.com</option>
+        </select>
+      </div>
+
+      <!-- Vanity URL -->
+      <label for="vanity_url">Your vanity URL</label>
+      <div class="input-group">
+        <span class="input-group-text">https://example.com/users/</span>
+        <input id="vanity_url" name="vanity_url" type="text" class="form-control" placeholder="your-username" />
+      </div>
+      <p class="form-text">This link will be your public profile link (optional).</p>
+
+      <!-- Amount (demo) -->
+      <label for="amount">Amount</label>
+      <div class="input-group">
+        <span class="input-group-text">$</span>
+        <input id="amount" name="amount" type="text" class="form-control" placeholder="Amount" />
+        <span class="input-group-text">.00</span>
+      </div>
+
+      <!-- Server credentials (demo) -->
+      <label for="server_user">Server Credentials</label>
+      <div class="input-group">
+        <input id="server_user" name="server_user" type="text" class="form-control" placeholder="Username" />
+        <span class="input-group-text">@</span>
+        <input id="server_host" name="server_host" type="text" class="form-control" placeholder="Server" />
+      </div>
+
+      <!-- Description -->
+      <label for="description">Description</label>
+      <div class="input-group">
+        <span class="input-group-text">📝</span>
+        <textarea id="description" name="description" class="form-control" placeholder="A short description..."></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+    <!-- Link to admin login -->
+    <p style="margin-top:12px;text-align:center;">
+      <a href="login.html">Admin / Domain Login</a> to view submissions
+    </p>
+  </main>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

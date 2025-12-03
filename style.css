@@ -1,0 +1,146 @@
+/* ============================
+   style.css
+   Main styles for pages (form + admin)
+   ============================ */
+
+/* Smooth theme transitions */
+body {
+  transition: background 0.45s ease, color 0.45s ease;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+/* DARK & LIGHT base */
+body.dark {
+  background: #1e1e1e;
+  color: #fff;
+}
+body.light {
+  background: #f5f5f5;
+  color: #000;
+}
+
+/* Header */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom: 24px;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  width: 120px;
+  height: 45px;
+  background: #444;
+  border-radius: 35px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+body.light .theme-toggle { background: #e0e0e0; }
+
+/* sliding circle */
+.toggle-circle {
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  left: 5px;
+  transition: left 0.35s ease;
+  display:flex; align-items:center; justify-content:center;
+}
+body.light .toggle-circle { left: 80px; }
+
+.toggle-circle img { width:22px;height:22px;border-radius:50%; }
+
+/* text label sliding */
+#modeText {
+  position:absolute;
+  top:50%;
+  transform: translateY(-50%);
+  font-weight:bold;
+  font-size:14px;
+  transition: all 0.35s ease;
+}
+body.dark #modeText { right:18px; color:#fff; }
+body.light #modeText { left:18px; color:#000; }
+
+/* Form container */
+.form-container {
+  background: rgba(255,255,255,0.05);
+  padding: 22px;
+  border-radius: 12px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+body.light .form-container {
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Labels */
+label { display:block; margin-top:14px; margin-bottom:6px; font-weight:600; }
+
+/* Input group */
+.input-group { display:flex; align-items:stretch; margin-bottom:10px; }
+.input-group-text {
+  background:#333;
+  color:#fff;
+  padding:10px 12px;
+  border-radius:8px 0 0 8px;
+  display:inline-flex;
+  align-items:center;
+}
+body.light .input-group-text { background:#e0e0e0; color:#000; }
+
+/* Inputs */
+.form-control, textarea, select {
+  flex:1;
+  padding:10px;
+  border:none;
+  outline:none;
+  background:#2b2b2b;
+  color:#fff;
+  border-radius:0 8px 8px 0;
+}
+body.light .form-control, body.light textarea, body.light select {
+  background:#fff; color:#000;
+}
+
+/* Dropdown domain */
+.email-dropdown {
+  width:170px;
+  border:none;
+  cursor:pointer;
+  border-radius:0 8px 8px 0;
+  background:#2b2b2b;
+  color:#fff;
+  padding: 10px;
+}
+body.light .email-dropdown { background:#fff; color:#000; }
+
+/* textarea */
+textarea { height:90px; resize:none; }
+
+/* helper text */
+.form-text { font-size:13px; color:inherit; opacity:0.8; }
+
+/* submit button */
+.submit-btn {
+  margin-top:16px;
+  padding:12px 18px;
+  background:#007bff; color:#fff; border:none; border-radius:8px;
+  cursor:pointer; font-size:15px;
+}
+.submit-btn:hover { background:#005fcc; }
+
+/* Small link */
+a { color:inherit; text-decoration:underline; }
+
+/* Dashboard table styles provided inline in dashboard.php for convenience */

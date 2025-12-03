@@ -1,0 +1,51 @@
+<!--
+login.html
+Admin login page (Domain).
+It posts credentials to login.php which checks them and redirects to dashboard.php on success.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Domain Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <header>
+    <h2>Domain Login</h2>
+
+    <!-- Toggle here too for convenience -->
+    <div class="theme-toggle" id="themeToggle">
+      <div class="toggle-circle">
+        <img id="toggleIcon" src="dark.png" alt="mode icon" />
+      </div>
+      <span id="modeText">Dark</span>
+    </div>
+  </header>
+
+  <main class="form-container" style="max-width:380px;">
+    <!-- Simple login form -->
+    <form action="login.php" method="POST">
+      <label for="domain_id">Domain ID</label>
+      <div class="input-group">
+        <input id="domain_id" name="domain_id" class="form-control" required />
+      </div>
+
+      <label for="domain_pass">Password</label>
+      <div class="input-group">
+        <input id="domain_pass" name="domain_pass" type="password" class="form-control" required />
+      </div>
+
+      <button class="submit-btn" type="submit">Login</button>
+    </form>
+
+    <p style="margin-top:12px;font-size:13px;color:inherit;">
+      Use Domain ID: <strong>Admin2007</strong> and Password: <strong>Ak2007</strong>
+    </p>
+    <p style="margin-top:6px;"><a href="index.html">Back to form</a></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
